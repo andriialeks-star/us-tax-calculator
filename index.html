@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Rideshare Tax & Net Income Calculator (2026)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen antialiased flex flex-col justify-between">
+
+    <!-- Header / Navbar -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-indigo-600 p-2 rounded-lg text-white font-bold text-xl tracking-wider">
+                    $
+                </div>
+                <span class="text-lg font-bold tracking-tight bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+                    GigProfit US
+                </span>
+            </div>
+            <div class="text-sm font-medium text-slate-400">
+                IRS Tax Year 2026 Ready
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 py-10 w-full flex-grow">
+        
+        <!-- Hero Section -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">
+                Uber & Lyft <span class="bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">Net Income</span> Calculator
+            </h1>
+            <p class="text-slate-400 text-base md:text-lg">
+                Stop guessing your profits. As an independent contractor, you pay heavy self-employment taxes. Find out how much you actually take home after expenses and IRS mileage deductions.
+            </p>
+        </div>
+
+        <!-- Calculator & Explanation Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left: Calculator Inputs & Real-time Outputs -->
+            <div class="lg:col-span-7 bg-slate-800/50 border border-slate-700/60 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
+                <h2 class="text-xl font-bold text-white mb-6 flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    Calculate Your Shift Metrics
+                </h2>
+
+                <!-- Inputs Form -->
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1.5" for="gross-earnings">
+                            Gross Earnings ($) <span class="text-slate-500 font-normal">(Total app payout before costs)</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2.5 text-slate-500 font-medium">$</span>
+                            <input type="number" id="gross-earnings" value="250" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-8 pr-4 py-2 text-white font-medium focus:outline-none focus:border-indigo-500 transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1.5" for="miles-driven">
+                                Total Miles Driven <span class="text-slate-500 font-normal">(Including dead miles)</span>
+                            </label>
+                            <input type="number" id="miles-driven" value="130" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-white font-medium focus:outline-none focus:border-indigo-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1.5" for="hours-worked">
+                                Hours Worked
+                            </label>
+                            <input type="number" id="hours-worked" value="8" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-white font-medium focus:outline-none focus:border-indigo-500 transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label class="block text-sm font-medium text-slate-300" for="state-tax">
+                                Est. State Income Tax Rate: <span id="state-tax-val" class="text-cyan-400 font-semibold">4.0%</span>
+                            </label>
+                        </div>
+                        <input type="range" id="state-tax" min="0" max="13" step="0.5" value="4.0" class="w-full accent-indigo-500 h-2 bg-slate-900 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-xs text-slate-500 px-1 mt-1">
+                            <span>0% (e.g. TX, FL)</span>
+                            <span>13% (CA max)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Results Display -->
+                <div class="mt-8 border-t border-slate-700/60 pt-6">
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 font-medium block mb-1 uppercase tracking-wider">True Net Take-Home</span>
+                            <span id="net-income" class="text-2xl font-bold text-green-400">$0.00</span>
+                        </div>
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 font-medium block mb-1 uppercase tracking-wider">Net Hourly Wage</span>
+                            <span id="net-hourly" class="text-2xl font-bold text-indigo-400">$0.00/hr</span>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown Visual Bars -->
+                    <div class="space-y-3.5 text-sm">
+                        <div>
+                            <div class="flex justify-between text-slate-400 mb-1">
+                                <span>IRS Mileage Deduction (Standard Expense)</span>
+                                <span id="breakdown-deduction" class="text-slate-200 font-medium">$0.00</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+                                <div id="bar-deduction" class="bg-amber-500 h-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-slate-400 mb-1">
+                                <span>Est. Self-Employment Tax (15.3%)</span>
+                                <span id="breakdown-se-tax" class="text-slate-200 font-medium">$0.00</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+                                <div id="bar-se-tax" class="bg-red-500 h-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-slate-400 mb-1">
+                                <span>Est. State Income Tax</span>
+                                <span id="breakdown-state-tax" class="text-slate-200 font-medium">$0.00</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+                                <div id="bar-state-tax" class="bg-pink-500 h-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Tax Education & Explanations -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <div class="bg-slate-800/30 border border-slate-800 rounded-2xl p-6">
+                    <h3 class="text-base font-bold text-white mb-3 flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 mr-2"></span>
+                        1. The Power of IRS Mileage Deduction
+                    </h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        For 2026, the IRS standard mileage rate is estimated at <strong class="text-slate-200">67¢ per mile</strong>. This rate covers gas, depreciation, repairs, and insurance. Instead of paying taxes on your full gross earnings, you subtract your business miles multiplied by this rate. Tracking every single mile reduces your taxable income to nearly zero if done correctly.
+                    </p>
+                </div>
+
+                <div class="bg-slate-800/30 border border-slate-800 rounded-2xl p-6">
+                    <h3 class="text-base font-bold text-white mb-3 flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-red-500 mr-2"></span>
+                        2. Self-Employment Tax (15.3%)
+                    </h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        As an independent contractor (1099-NEC), you must pay both the employee and employer portions of Social Security and Medicare. This is known as the Self-Employment Tax and totals <strong class="text-slate-200">15.3%</strong>. This applies to your <span class="italic">net schedule C business profits</span>, not your gross receipts.
+                    </p>
+                </div>
+
+                <div class="bg-slate-800/30 border border-slate-800 rounded-2xl p-6">
+                    <h3 class="text-base font-bold text-white mb-3 flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-cyan-500 mr-2"></span>
+                        3. Pro Tip for 1099 Workers
+                    </h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Always set aside <strong class="text-slate-200">25-30%</strong> of your true net weekly profits into a separate bank account to prevent a painful tax bill in April. Apps like <span class="text-indigo-400">MileIQ</span> or <span class="text-indigo-400">Hurdlr</span> can track your miles in the background automatically while you drive for Uber/Lyft.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 mt-16 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto px-4">
+            <p class="mb-2">Disclaimer: This tool provides general estimations based on standard tax principles for educational purposes. It is not official financial or tax advice. Consult a certified CPA for exact tax returns.</p>
+            <p>&copy; 2026 GigProfit US. Driven by smart financial planning.</p>
+        </div>
+    </footer>
+
+    <!-- Calculator Logic Script -->
+    <script>
+        const grossInput = document.getElementById('gross-earnings');
+        const milesInput = document.getElementById('miles-driven');
+        const hoursInput = document.getElementById('hours-worked');
+        const stateTaxSlider = document.getElementById('state-tax');
+        const stateTaxVal = document.getElementById('state-tax-val');
+
+        const netIncomeEl = document.getElementById('net-income');
+        const netHourlyEl = document.getElementById('net-hourly');
+        
+        const breakdownDeduction = document.getElementById('breakdown-deduction');
+        const breakdownSeTax = document.getElementById('breakdown-se-tax');
+        const breakdownStateTax = document.getElementById('breakdown-state-tax');
+
+        const barDeduction = document.getElementById('bar-deduction');
+        const barSeTax = document.getElementById('bar-se-tax');
+        const barStateTax = document.getElementById('bar-state-tax');
+
+        // Standard IRS rate for 2026 (approx based on trends)
+        const IRS_MILE_RATE = 0.67; 
+        const SE_TAX_RATE = 0.153;
+
+        function calculate() {
+            const gross = parseFloat(grossInput.value) || 0;
+            const miles = parseFloat(milesInput.value) || 0;
+            const hours = parseFloat(hoursInput.value) || 1;
+            const stateTaxRate = parseFloat(stateTaxSlider.value) / 100;
+
+            // Update range label
+            stateTaxVal.innerText = stateTaxSlider.value + '%';
+
+            // Calculate IRS mileage deduction
+            const deduction = miles * IRS_MILE_RATE;
+            
+            // Taxable business income (cannot be less than zero for basic estimation)
+            const taxableIncome = Math.max(0, gross - deduction);
+
+            // Self Employment Tax (on ~92.35% of net profit, simplified to flat 15.3% for standard calculation)
+            const seTax = taxableIncome * SE_TAX_RATE;
+
+            // State Income Tax
+            const stateTax = taxableIncome * stateTaxRate;
+
+            // Total Net Take-Home Pay
+            // Note: Mileage deduction represents real operating car expenses + paper depreciation, 
+            // so we subtract taxes from gross, but keep in mind deduction is cash used for running the car asset.
+            // Net profit for tax purpose vs cash take home can differ, but traditionally: 
+            // Real cash profit roughly = Gross - (Actual driving expenses + Taxes). 
+            // We use the IRS deduction as a benchmark for real operating costs.
+            const netIncome = Math.max(0, gross - deduction - seTax - stateTax);
+            const netHourly = netIncome / hours;
+
+            // Update text elements
+            netIncomeEl.innerText = '$' + netIncome.toFixed(2);
+            netHourlyEl.innerText = '$' + netHourly.toFixed(2) + '/hr';
+            
+            breakdownDeduction.innerText = '$' + deduction.toFixed(2);
+            breakdownSeTax.innerText = '$' + seTax.toFixed(2);
+            breakdownStateTax.innerText = '$' + stateTax.toFixed(2);
+
+            // Calculate percentage for progress bars based on gross income
+            if (gross > 0) {
+                barDeduction.style.width = Math.min(100, (deduction / gross) * 100) + '%';
+                barSeTax.style.width = Math.min(100, (seTax / gross) * 100) + '%';
+                barStateTax.style.width = Math.min(100, (stateTax / gross) * 100) + '%';
+            } else {
+                barDeduction.style.width = '0%';
+                barSeTax.style.width = '0%';
+                barStateTax.style.width = '0%';
+            }
+        }
+
+        // Event listeners for real-time update
+        [grossInput, milesInput, hoursInput, stateTaxSlider].forEach(element => {
+            element.addEventListener('input', calculate);
+        });
+
+        // Run calculation on init
+        calculate();
+    </script>
+</body>
+</html>
